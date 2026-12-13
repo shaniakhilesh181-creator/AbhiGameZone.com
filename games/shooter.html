@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Space Shooter 3D</title>
+  <link rel="stylesheet" href="shooter.css">
+</head>
+<body>
+  <div id="back"><b>◀️</b> Back</div>
+  <div id="hud">
+    <div>Score: <b id="score">0</b></div>
+    <div class="title">SPACE SHOOTER 3D</div>
+    <div>Best: <b id="best">0</b></div>
+  </div>
+  <div id="stats">
+    <span id="lives">♥ ♥ ♥</span>
+    <span>Level: <b id="level">1</b></span>
+  </div>
+  <button id="backBtn" type="button"></button>
+  <div id="flash"></div>
+  <div id="msg">
+    <h2 id="msgTitle">SPACE SHOOTER 3D</h2>
+    <p id="msgSub">Start karne ke liye Space ya screen touch karo</p>
+    <small>Arrow keys / WASD: jahaz udao &nbsp;|&nbsp; Space (dabaye rakho): goli chalao<br>Phone / mouse: screen dabaye rakho, jahaz wahin jaayega aur apne aap goli chalayega<br>Dushman jahaz aur asteroids ko udao, 3 jaan hain!</small>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="shooter.js"></script>
+</body>
+</html>

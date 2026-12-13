@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Snake 3D</title>
+  <link rel="stylesheet" href="snake.css">
+</head>
+<body>
+  <div id="hud">
+    <div id="back"><b>◀️</b> Back</div>
+    <span>Score: <b id="score">0</b></span>
+    <span class="title">SNAKE 3D</span>
+    <span>Best: <b id="best">0</b></span>
+  </div>
+  <div id="msg">
+    <h2 id="msgTitle">SNAKE 3D</h2>
+    <p id="msgSub">Start karne ke liye Space ya screen touch karo</p>
+    <small>Arrow keys / WASD: direction badlo<br>Phone: screen par swipe karo<br>Seb khao, badhte jao, deewar aur khud se mat takrana!</small>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+ <audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const bgMusic = document.getElementById("bgMusic");
+
+document.addEventListener("click", function() {
+  bgMusic.play();
+}, { once: true });
+</script>
+
+  <script src="snake.js"></script>
+</body>
+</html>

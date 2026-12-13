@@ -1,0 +1,28 @@
+:root{box-sizing:border-box;color-scheme:dark;--bg:#171433;--ink:#fff4dc;--gold:#ffb627;--deep:#a85f00;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 16px system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+main{max-width:1500px;margin:auto;padding:8px}
+button{font:inherit;color:#2a1700;background:var(--gold);border:0;border-radius:12px;padding:12px 16px;box-shadow:0 6px 0 var(--deep),0 10px 14px #0008;cursor:pointer;touch-action:none}
+button:active,button.on{transform:translateY(5px);box-shadow:0 1px 0 var(--deep),0 3px 6px #0008}
+button:focus-visible{outline:3px solid #fff}
+header{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+h1{font-size:1.3rem;margin:0}
+.stage{position:relative}
+canvas{width:100%;aspect-ratio:4/5;max-height:calc(100vh - 270px);min-height:260px;display:block;border-radius:10px}
+@media (min-width:700px){canvas{aspect-ratio:auto;height:calc(100vh - 180px);max-height:none}p{display:none}.pad.pad{flex-direction:row;justify-content:center;gap:60px;padding:10px 10px 16px}}
+#menu{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:#0c0a20cc;border-radius:10px;text-align:center}
+#menu[hidden]{display:none}
+#msg{font-size:1.5rem}
+.pad{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:10px;padding:10px 8px 14px;background:#ffffff12;border:1px solid #ffffff22;border-radius:24px}
+.pad div{display:flex;justify-content:center;gap:14px}
+.pad button{width:60px;height:60px;padding:0;border-radius:50%;font-size:.85rem;touch-action:none;background:radial-gradient(circle at 35% 30%,#ffe29a,#ffb627 65%)}
+.pad div:first-child button{font-size:1.2rem}
+.pad [data-k=j]{color:#fff;background:radial-gradient(circle at 35% 30%,#ff8a95,#d92d45 65%);box-shadow:0 6px 0 #851325,0 10px 14px #0008}
+.pad [data-k=k]{color:#fff;background:radial-gradient(circle at 35% 30%,#83b8ff,#2463d1 65%);box-shadow:0 6px 0 #123a80,0 10px 14px #0008}
+.pad [data-k=l]{color:#06281c;background:radial-gradient(circle at 35% 30%,#a6f5cb,#2fbf7a 65%);box-shadow:0 6px 0 #156b43,0 10px 14px #0008}
+.pad button:active,.pad button.on{transform:translateY(5px);filter:brightness(1.2);box-shadow:0 1px 0 #0006}
+p{text-align:center}
+p{font-weight:400;font-size:.9rem}
+#hud{position:absolute;top:6px;left:10px;right:10px;display:flex;justify-content:space-between;gap:10px}
+#hud div{width:40%}
+meter{display:block;width:100%}

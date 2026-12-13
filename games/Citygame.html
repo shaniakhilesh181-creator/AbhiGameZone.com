@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Citygame</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="Citygame.css">
+</head>
+<body>
+  <div id="back"><b>◀️</b> Back</div>
+<div id="stage"></div>
+<div id="fx"></div>
+<div id="hud" hidden>
+  <div id="mapwrap">
+    <canvas id="mini" width="200" height="200"></canvas>
+    <button class="gb" id="bPause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
+    <button class="gb" id="bCam" aria-label="Change camera"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3"/></svg></button>
+  </div>
+  <div id="mapbtns">
+    <button class="gb" id="bHorn" aria-label="Horn"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l6 4V6L7 10z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg></button>
+    <button class="gb" id="bLights" aria-label="Headlights"><svg viewBox="0 0 24 24"><path d="M10 5a7 7 0 000 14c2 0 3-1 3-2V7c0-1-1-2-3-2z"/><path d="M16 8h5M16 12h5M16 16h5"/></svg></button>
+    <button class="gb" id="bNitro" aria-label="Nitro boost"><svg viewBox="0 0 24 24"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></svg></button>
+    <button class="gb" id="bHaz" aria-label="Hazard lights"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></button>
+  </div>
+  <canvas id="speedo"></canvas>
+  <div id="gears" role="radiogroup" aria-label="Gear">
+    <div class="ls"><button class="g" data-g="R" role="radio">R</button><button class="g" data-g="N" role="radio">N</button><button class="g sel" data-g="D" role="radio">D</button></div>
+    <div class="tr"><div id="knob"></div></div>
+  </div>
+  <div class="pad" id="brake" role="button" aria-label="Brake"><i></i><i></i><i></i></div>
+  <div class="pad" id="gas" role="button" aria-label="Gas pedal"><i></i><i></i><i></i><i></i><i></i></div>
+  <div id="steer">
+    <button class="gb" id="steerL" aria-label="Steer left"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="gb" id="steerR" aria-label="Steer right"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+<div id="menu" hidden>
+  <div class="card">
+    <h1 id="mTitle">City<span>game</span></h1>
+    <p id="mSub">An open city, a yellow roadster and left-hand traffic. Stay on the tarmac, dodge the cars, hit the nitro on the long straights.</p>
+    <button class="btn main" id="mStart">Start driving</button>
+    <div class="keys" aria-label="Keyboard controls">
+      <div><span>Steer</span><b>A D / ← →</b></div>
+      <div><span>Gas / brake</span><b>W S / ↑ ↓</b></div>
+      <div><span>Handbrake drift</span><b>Space</b></div>
+      <div><span>Nitro</span><b>Shift</b></div>
+      <div><span>Horn · Lights</span><b>H · L</b></div>
+      <div><span>Camera · Pause</span><b>C · P</b></div>
+      <div><span>Reverse / drive</span><b>R</b></div>
+      <div><span>Reverse (stopped)</span><b>Hold S</b></div>
+    </div>
+    <div class="row">
+      <button class="btn alt" id="mQual">Graphics: High</button>
+      <button class="btn alt" id="mSnd">Sound: On</button>
+    </div>
+    <p class="hint">On a touch screen use the pedals, arrows and gear selector on the screen.</p>
+    <p class="hint rot">Turn your phone sideways for a wider view.</p>
+  </div>
+</div>
+<div id="loading">Building the city…</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="Citygame.js"></script>
+</body>
+</html>

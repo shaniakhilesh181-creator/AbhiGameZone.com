@@ -1,108 +1,118 @@
-<!DOCTYPE html>
-<html lang="hi">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AbhiGameZone.com - Free Games</title>
-<style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-  body{background:#0f0f1a;color:white;text-align:center}
-  header{padding:20px;background:#6c00ff}
-  header h1{font-size:32px} header p{opacity:.8}
-  .games{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;padding:25px}
-  .card{background:#1e1e2e;width:280px;border-radius:15px;padding:15px}
-  .card h2{margin:10px 0} .card p{font-size:14px;opacity:.7;margin-bottom:12px}
-  .card button{background:#6c00ff;color:white;border:none;padding:10px 20px;border-radius:20px;font-weight:bold;cursor:pointer;width:100%}
-  #gameArea{background:#1e1e2e;margin:10px auto 30px;max-width:420px;padding:20px;border-radius:15px;display:none}
-  canvas{background:black;border-radius:10px;margin:10px auto;display:block}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:15px auto}
-  .cell{background:white;color:black;height:80px;font-size:36px;font-weight:bold;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer}
-  .mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:320px;margin:15px auto}
-  .mcard{background:#6c00ff;height:60px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer}
-  footer{padding:15px;opacity:.6;font-size:13px}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AbhiGameZone — Play Free Games</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <h1>🎮 AbhiGameZone.com</h1>
-  <p>Free Games - Khelo, Jeeto, Maza Karo!</p>
-</header>
-<div class="games">
-  <div class="card"><h2>🐍 Snake Game</h2><p>Classic Snake - Apple khao, Score badhao!</p><button onclick="showGame('snake')">Khelo Abhi</button></div>
-  <div class="card"><h2>❌ Tic Tac Toe</h2><p>Dost ke sath khelo - X vs O</p><button onclick="showGame('ttt')">Khelo Abhi</button></div>
-  <div class="card"><h2>🧠 Memory Game</h2><p>Same card dhundo, dimaag test karo!</p><button onclick="showGame('memory')">Khelo Abhi</button></div>
-</div>
-<div id="gameArea">
-  <h2 id="gameTitle"></h2>
-  <p id="scoreText"></p>
-  <div id="gameContent"></div>
-  <br><button onclick="document.getElementById('gameArea').style.display='none'" style="background:#ff3b3b;color:white;border:none;padding:8px 20px;border-radius:20px;cursor:pointer">Band Karo</button>
-</div>
-<footer>Made with ❤️ by Abhi | AbhiGameZone.com © 2026</footer>
-<script>
-function showGame(type){
-  document.getElementById('gameArea').style.display='block';
-  window.scrollTo(0,500);
-  if(type=='snake') startSnake();
-  if(type=='ttt') startTTT();
-  if(type=='memory') startMemory();
-}
-function startSnake(){
-  document.getElementById('gameTitle').innerText='🐍 Snake Game';
-  document.getElementById('gameContent').innerHTML='<canvas id="c" width="300" height="300"></canvas><p>Arrow Keys se chalao</p><button onclick="startSnake()" style="padding:8px 15px;border-radius:10px">Restart</button>';
-  let cv=document.getElementById('c'), ctx=cv.getContext('2d');
-  let snake=[{x:150,y:150}], food={x:60,y:60}, dx=20, dy=0, score=0, dir='right';
-  document.onkeydown=e=>{ if(e.key=='ArrowUp'&&dir!='down'){dx=0;dy=-20;dir='up'} if(e.key=='ArrowDown'&&dir!='up'){dx=0;dy=20;dir='down'} if(e.key=='ArrowLeft'&&dir!='right'){dx=-20;dy=0;dir='left'} if(e.key=='ArrowRight'&&dir!='left'){dx=20;dy=0;dir='right'} };
-  let game=setInterval(()=>{
-    let head={x:snake[0].x+dx, y:snake[0].y+dy};
-    if(head.x<0||head.y<0||head.x>=300||head.y>=300){clearInterval(game); document.getElementById('scoreText').innerText='Game Over! Score: '+score; return;}
-    snake.unshift(head);
-    if(head.x==food.x && head.y==food.y){score+=10; food={x:Math.floor(Math.random()*15)*20, y:Math.floor(Math.random()*15)*20};} else snake.pop();
-    ctx.fillStyle='black'; ctx.fillRect(0,0,300,300);
-    ctx.fillStyle='red'; ctx.fillRect(food.x,food.y,18,18);
-    ctx.fillStyle='lime'; snake.forEach(s=>ctx.fillRect(s.x,s.y,18,18));
-    document.getElementById('scoreText').innerText='Score: '+score;
-  },120);
-}
-function startTTT(){
-  document.getElementById('gameTitle').innerText='❌ Tic Tac Toe';
-  document.getElementById('scoreText').innerText='Player X ki baari';
-  let board=['','','','','','','','',''], turn='X';
-  let html='<div class="grid">';
-  for(let i=0;i<9;i++) html+=`<div class="cell" id="cell${i}" onclick="playTTT(${i})"></div>`;
-  html+='</div><button onclick="startTTT()" style="padding:8px 15px;border-radius:10px">Restart</button>';
-  document.getElementById('gameContent').innerHTML=html;
-  window.tttBoard=board; window.tttTurn=turn;
-}
-function playTTT(i){
-  if(window.tttBoard[i]!='') return;
-  window.tttBoard[i]=window.tttTurn;
-  document.getElementById('cell'+i).innerText=window.tttTurn;
-  let w=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-  for(let c of w){ if(window.tttBoard[c[0]] && window.tttBoard[c[0]]==window.tttBoard[c[1]] && window.tttBoard[c[1]]==window.tttBoard[c[2]]){ document.getElementById('scoreText').innerText='🎉 Player '+window.tttTurn+' Jeet Gaya!'; window.tttBoard=['x','x','x','x','x','x','x','x','x']; return; } }
-  window.tttTurn = window.tttTurn=='X'?'O':'X';
-  document.getElementById('scoreText').innerText='Player '+window.tttTurn+' ki baari';
-}
-function startMemory(){
-  document.getElementById('gameTitle').innerText='🧠 Memory Game';
-  document.getElementById('scoreText').innerText='Same emoji wale 2 card dhundo';
-  let emojis=['🍎','🍎','🚀','🚀','🐍','🐍','⚽','⚽','🎮','🎮','🍕','🍕','🐶','🐶','⭐','⭐'];
-  emojis.sort(()=>Math.random()-0.5);
-  let html='<div class="mgrid">';
-  emojis.forEach((e,i)=> html+=`<div class="mcard" id="m${i}" onclick="flipM(${i},'${e}')">?</div>`);
-  html+='</div>';
-  document.getElementById('gameContent').innerHTML=html;
-  window.memFirst=null; window.memLock=false; window.memPairs=0;
-}
-function flipM(i,e){
-  if(window.memLock) return;
-  let el=document.getElementById('m'+i);
-  if(el.innerText!='?') return;
-  el.innerText=e; el.style.background='white';
-  if(!window.memFirst){ window.memFirst={i,e}; return; }
-  if(window.memFirst.e==e){ window.memPairs++; window.memFirst=null; if(window.memPairs==8) document.getElementById('scoreText').innerText='🎉 Jeet Gaye! Sab mil gaya!'; }
-  else{ window.memLock=true; let f=window.memFirst; setTimeout(()=>{ document.getElementById('m'+f.i).innerText='?'; document.getElementById('m'+f.i).style.background='#6c00ff'; el.innerText='?'; el.style.background='#6c00ff'; window.memFirst=null; window.memLock=false; },700); }
-}
-</script>
+  <header class="site-header">
+    <a class="brand" href="index.html">🎮 AbhiGameZone</a>
+    <input id="gameSearch" class="search-input" type="search" placeholder="Search games..." aria-label="Search games" autocomplete="off">
+    <nav>
+      <a class="btn-login" href="login.html">Login</a>
+      <a class="btn-profile" href="profile.html" aria-label="Profile">👤</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Pick a game.<br><span>Make your day.</span></h1>
+      <p>Free mini-games, right in your browser. No downloads needed.</p>
+    </section>
+
+    <section class="games-grid">
+      <a class="game-card" href="games/snake.html">
+        <span class="emoji">🐍</span>
+        <h2>Snake</h2>
+        <p>Classic snake game. Eat food and grow.</p>
+        <span class="play">Play now →</span>
+      </a>
+      <a class="game-card" href="games/tictactoe.html">
+        <span class="emoji">❎</span>
+        <h2>Tic Tac Toe</h2>
+        <p>Play X and O against a friend.</p>
+        <span class="play">Play now →</span>
+      </a>
+      <a class="game-card" href="games/Citygame.html">
+        <span class="emoji">🏙️</span>
+        <h2>City Game</h2>
+        <p>Find matching pairs of cards.</p>
+        <span class="play">Play now →</span>
+      </a>
+      <a class="game-card" href="games/beach-climb.html">
+        <span class="emoji">🚗</span>
+        <h2>beach-climb</h2>
+        <p>Dodge traffic and survive.</p>
+        <span class="play">Play now →</span>
+      </a>
+      <a class="game-card" href="games/shooter.html">
+        <span class="emoji">🚀</span>
+        <h2>Space Shooter</h2>
+        <p>Tap to blast and pass the pipes.</p>
+        <span class="play">Play now →</span>
+      </a>
+      <a class="game-card" href="games/fight.html">
+        <span class="emoji">🥊</span>
+        <h2>Stick Fight</h2>
+        <p>Fight, dodge, and challenge your opponent.</p>
+        <span class="play">Play now →</span>
+      </a>
+      <a class="game-card" href="games/city-run.html">
+        <span class="emoji">🏃</span>
+        <h2>City Run</h2>
+        <p>Jump across platforms and rack up points.</p>
+        <span class="play">Play now →</span>
+      </a>
+      <a class="game-card" href="games/police.html">
+        <span class="emoji">🚓</span>
+        <h2>Police Chase</h2>
+        <p>Escape the chase and stay on the road.</p>
+        <span class="play">Play now →</span>
+      </a>
+      <a class="game-card" href="games/gunfight.html">
+        <span class="emoji">🎯</span>
+        <h2>Gunfight</h2>
+        <p>Aim fast and beat your rival.</p>
+        <span class="play">Play now →</span>
+      </a>
+      <a class="game-card" href="games/car-fight.html">
+        <span class="emoji">💥</span>
+        <h2>Car Fight</h2>
+        <p>Crash into rival cars and survive.</p>
+        <span class="play">Play now →</span>
+      </a>
+      <a class="game-card" href="games/horror-game.html">
+        <span class="emoji">👻</span>
+        <h2>Horror game</h2>
+        <p>Bhootiya ghar se bach kar niklo.</p>
+        <span class="play">Play now →</span>
+      </a>
+      <a class="game-card" href="games/sniper-range.html">
+        <span class="emoji">🎯</span>
+        <h2>Target Shooter</h2>
+        <p>Hit targets to score.</p>
+        <span class="play">Play now →</span>
+      </a>
+      <a class="game-card" href="games/neonrun.html">
+        <span class="emoji">⚡</span>
+        <h2>NEON RUN</h2>
+        <p>Neon raaste par daudo aur rukawaton se bacho.</p>
+        <span class="play">Play now →</span>
+      </a>
+      <a class="game-card" href="games/ludo.html">
+        <span class="emoji">🎲</span>
+        <h2>Ludo Dice</h2>
+        <p>Roll the dice and play a simple solo race.</p>
+        <span class="play">Play now →</span>
+      </a>
+    </section>
+
+    <p id="noResults" hidden>No games found. Try another name.</p>
+  </main>
+
+  <footer>© <span id="year"></span> AbhiGameZone · Made for fun</footer>
+  <script src="main.js"></script>
 </body>
 </html>

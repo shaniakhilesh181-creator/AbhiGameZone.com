@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chhat Dangal</title>
+<meta name="claude:search" content="Chhat Dangal is a 3D fighting game on a night rooftop. The player controls Veer against a computer robot, Loha, using keyboard or touch buttons to move, jump, punch, kick and block. It has a 3D back button.">
+<link rel="stylesheet" href="fight.css">
+</head>
+<body>
+<main>
+<header><button id="back">◀ Back</button><h1>Chhat Dangal</h1><button id="snd" style="margin-left:auto">Music on</button></header>
+<div class="stage">
+<canvas id="c" width="640" height="360"></canvas>
+<div id="hud"><div>Veer<meter id="h1" max="100"></meter></div><b id="tm"></b><div>Loha<meter id="h2" max="100"></meter></div></div>
+<div id="menu"><div id="msg">Veer vs Loha</div><button id="start">Khelo</button></div>
+</div>
+<div class="pad">
+<div><button data-k="a" aria-label="Left">◀</button><button data-k="w" aria-label="Jump">▲</button><button data-k="d" aria-label="Right">▶</button></div>
+<div><button data-k="j">Punch</button><button data-k="k">Kick</button><button data-k="l">Block</button></div>
+</div>
+<p>Keyboard: A / D chalna, W jump, J punch, K kick, L block, Esc back.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="fight.js"></script>
+</body>
+</html>

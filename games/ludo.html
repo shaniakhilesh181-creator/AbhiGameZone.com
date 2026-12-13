@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>Ludo</title>
+<meta name="claude:search" content="A 3D Ludo board game with a Ludo themed background and background music for 2 to 4 players with a rolling 3D dice and pawn pieces. Drag to rotate the board, pinch or scroll to zoom, tap the dice to roll and tap a pawn to move it. Play with friends or against the computer. Similar to Parcheesi.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&display=swap">
+<link rel="stylesheet" href="ludo.css">
+</head>
+<body>
+<div id="app">
+  <div id="bar"><button id="nw" class="back">← Back</button><span id="dot"></span><span id="msg">Ludo</span><button id="snd" aria-label="Sound aur vibration">🔊</button></div>
+  <div id="wrap"></div>
+  <p id="hint">Ghumao: drag karo. Zoom: pinch ya scroll.</p>
+  <div id="media"><button id="bgBtn">🖼 Background badlo</button><button id="songBtn">🎵 Apna gana lagao</button><input type="file" id="bgIn" accept="image/*" hidden><input type="file" id="songIn" accept="audio/*" hidden></div>
+  <div id="ctl">
+    <button id="roll"><span id="rdie">🎲</span><span id="rtxt">Dice roll karo</span></button>
+    <div id="pad" role="group" aria-label="Camera controls" hidden>
+      <button data-v="l" title="Left ghumao"><b>↺</b><span>Left</span></button>
+      <button data-v="r" title="Right ghumao"><b>↻</b><span>Right</span></button>
+      <button data-v="u" title="Upar se dekho"><b>▲</b><span>Upar</span></button>
+      <button data-v="d" title="Side se dekho"><b>▼</b><span>Neeche</span></button>
+      <button data-v="i" title="Door jao"><b>−</b><span>Door</span></button>
+      <button data-v="o" title="Paas aao"><b>+</b><span>Paas</span></button>
+      <button data-v="me" title="Is player ki taraf se dekho"><b>👁</b><span>Meri taraf</span></button>
+      <button data-v="rs" title="View reset"><b>⌂</b><span>Reset</span></button>
+    </div>
+  </div>
+  <div id="setup">
+    <button class="back" id="bk2">← Back</button>
+    <h1>Ludo</h1>
+    <p>Kitne players khelenge?</p>
+    <button class="opt" data-n="2">2 players</button>
+    <button class="opt" data-n="3">3 players</button>
+    <button class="opt" data-n="4">4 players</button>
+    <label><input type="checkbox" id="cpu"> Computer ke saath khelo (aap Red hain)</label>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="ludo.js"></script>
+</body>
+</html>

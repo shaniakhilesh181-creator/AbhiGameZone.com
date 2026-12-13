@@ -1,0 +1,42 @@
+:root{color-scheme:dark;--panel:rgba(22,36,58,.82);--line:rgba(255,255,255,.18);--ink:#fff;--gold:#ffc83d;--red:#e8483a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0;background:#0b1118;overflow:hidden;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.hud{position:fixed;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-size:clamp(14px,3.6vw,22px);font-weight:700;pointer-events:none}
+.hud b{color:var(--gold)}
+#tl{left:12px;top:calc(12px + env(safe-area-inset-top,0px))}
+#tr{right:12px;top:calc(12px + env(safe-area-inset-top,0px));text-align:right}
+.btn{position:fixed;width:clamp(60px,16vw,80px);height:clamp(60px,16vw,80px);border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(60,80,110,.9),rgba(14,22,36,.92));border:2px solid rgba(255,255,255,.35);box-shadow:0 4px 14px rgba(0,0,0,.5),inset 0 0 0 4px rgba(0,0,0,.25);color:#fff;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;transition:transform .08s,background .15s}
+.btn svg{width:40%;height:40%}.btn span{font-size:10px;margin-top:2px;letter-spacing:.3px}
+.btn.on{border-color:var(--gold);color:var(--gold);box-shadow:0 0 16px rgba(255,200,61,.6),inset 0 0 0 4px rgba(0,0,0,.25)}
+.btn.busy svg{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(-360deg)}}
+#joy{position:fixed;left:18px;bottom:calc(22px + env(safe-area-inset-bottom,0px));width:clamp(120px,32vw,156px);height:clamp(120px,32vw,156px);border-radius:50%;background:radial-gradient(circle,rgba(20,30,46,.55) 55%,rgba(255,255,255,.12) 100%);border:2px solid rgba(255,255,255,.35);touch-action:none}
+#knob{position:absolute;left:50%;top:50%;width:44%;height:44%;margin:-22% 0 0 -22%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e9edf2,#8e98a6);box-shadow:0 3px 10px rgba(0,0,0,.6);pointer-events:none}
+#mus{left:12px;top:calc(86px + env(safe-area-inset-top,0px));width:44px;height:44px;font-size:20px}
+#mus.off{opacity:.45}
+.btn:active{transform:scale(.9);background:rgba(255,255,255,.28)}
+#fire{right:16px;bottom:calc(24px + env(safe-area-inset-bottom,0px));width:clamp(88px,23vw,110px);height:clamp(88px,23vw,110px);background:radial-gradient(circle at 35% 30%,#ff7a68,#b3261a);border-color:#ffb3a8}
+#scope{right:calc(16px + clamp(8px,2vw,15px));bottom:calc(40px + clamp(88px,23vw,110px) + env(safe-area-inset-bottom,0px))}
+#reload{right:calc(30px + clamp(88px,23vw,110px));bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+#msg{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(8,14,22,.78);text-align:center}
+#msg h1{margin:0;font-size:clamp(30px,8vw,56px)}
+#msg p{margin:0;font-size:clamp(15px,4vw,20px);max-width:34ch;line-height:1.4;opacity:.9}
+#go{background:var(--red);color:#fff;border:0;border-radius:8px;padding:14px 34px;font-size:20px;font-weight:700;cursor:pointer}
+.hide{display:none!important}
+#back{left:50%;top:calc(12px + env(safe-area-inset-top,0px));margin-left:-22px;width:44px;height:44px;border-radius:12px}
+#pause{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(8,14,22,.78)}
+#pause h1{margin:0 0 6px;font-size:clamp(28px,7vw,46px)}
+#pause button{width:min(240px,70vw);background:rgba(255,255,255,.14);color:#fff;border:1px solid var(--line);border-radius:8px;padding:13px;font-size:18px;font-weight:700;cursor:pointer}
+#pause button.pri{background:var(--red);border:0}
+#back{
+  position:fixed; z-index:99999; pointer-events:auto; cursor:pointer;
+  left:12px; top:calc(env(safe-area-inset-top,0px) + 10px);
+  padding:9px 16px 10px;
+  font:900 16px "Arial Black",Arial,sans-serif;
+  color:#5a3300;
+  background:linear-gradient(#ffe36a,#ffc21a);
+  border-radius:14px;
+  box-shadow:0 5px 0 #d88a00, 0 8px 14px #0006;
+  -webkit-tap-highlight-color:transparent;
+}
+#back b{font-size:13px; margin-right:4px}
+#back:active{transform:translateY(4px); box-shadow:0 1px 0 #d88a00}

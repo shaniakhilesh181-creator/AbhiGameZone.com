@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gun Fight</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="gunfight.css">
+</head>
+<body>
+  <div id="back"><b>◀️</b> Back</div>
+<div id="stage"></div>
+<div id="vig"></div>
+<div id="hud" hidden>
+  <button class="pill" id="bBack" aria-label="Back to pause menu"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></button>
+  <div id="wave"><b id="waveN">Round 1</b><span id="left">0 enemies left</span></div>
+  <div id="score"><b id="scoreN">0</b><span id="killN">0 kills</span></div>
+  <div id="dmg"><i></i></div>
+  <div id="cross"><i></i><i></i><i></i><i></i></div>
+  <div id="hit"></div>
+  <div id="banner"></div>
+  <div id="hp"><div class="bar"><div id="hpBar"></div><span id="hpTxt">100</span></div></div>
+  <div id="status">
+    <div id="ammo"><b id="mag">30</b><span id="res">/ 90</span></div>
+    <div id="reloadTxt">Reloading…</div>
+  </div>
+  <div id="touch">
+    <div id="look"></div>
+    <div id="stick"><div id="knob"></div></div>
+    <button class="gb" id="bReload" aria-label="Reload"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.4-5.7M20 4v5h-5"/></svg></button>
+    <button class="gb fire" id="bFire" aria-label="Fire"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg></button>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+<div id="menu" hidden>
+  <div class="card">
+    <h1 id="mTitle">Gun <span>Fight</span></h1>
+    <p id="mSub">One rifle against a squad of soldiers. Move, use the cars as cover and win every round. Each round brings more enemies.</p>
+    <div id="mStats" class="stats" hidden></div>
+    <div class="col">
+      <button class="btn main" id="mStart">Start</button>
+      <button class="btn main" id="mResume" hidden>Resume</button>
+      <button class="btn alt" id="mRestart" hidden>Restart</button>
+      <button class="btn alt" id="mMenu" hidden>Main menu</button>
+    </div>
+    <div class="keys" id="mKeys" aria-label="Controls">
+      <div><span>Move</span><b>W A S D</b></div>
+      <div><span>Look</span><b>Mouse / ← ↑ ↓ →</b></div>
+      <div><span>Fire</span><b>Left click / Space</b></div>
+      <div><span>Reload</span><b>R</b></div>
+      <div><span>Sprint</span><b>Shift</b></div>
+      <div><span>Pause</span><b>Esc / P</b></div>
+    </div>
+    <p class="hint" id="mHint">Phone: left stick moves, drag the right side to look, red button fires. Headshots do the most damage. Medkits and ammo drop from fallen soldiers. A red mark shows where shots come from.</p>
+    <div class="row">
+      <button class="btn alt" id="mQual">Graphics: High</button>
+      <button class="btn alt" id="mSnd">Sound: On</button>
+      <button class="btn alt" id="mBack">← Back</button>
+    </div>
+  </div>
+</div>
+<div id="loading">Loading the street…</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="gunfight.js"></script>
+</body>
+</html>

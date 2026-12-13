@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Neon Run</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&display=swap">
+<link rel="stylesheet" href="neonrun.css">
+</head>
+<body>
+<div id="stage"></div>
+<div id="hud" hidden>
+  <div id="tl"><span class="lb o">Score</span><b id="scoreN">0</b><span class="lb o">Coins</span><b class="coin"><i></i><span id="coinN">0</span></b></div>
+  <div id="tr"><span class="lb c">Level</span><b id="levelN">1</b><span class="lb c">Distance</span><b id="distN">0m</b></div>
+  <div id="br"><span class="lb c">Boost</span><b id="boostN">30%</b><div class="meter"><div id="boostBar"></div></div><span class="lb c">Power</span><b id="powerN">0</b><div class="meter"><div id="powerBar"></div></div></div>
+  <div id="banner"></div>
+  <div id="touch">
+    <div id="lanes"><button class="gb" id="bLeft" aria-label="Move left"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="gb" id="bRight" aria-label="Move right"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div id="acts"><button class="gb boost" id="bBoost" aria-label="Boost"><svg viewBox="0 0 24 24"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></svg></button><button class="gb" id="bJump" aria-label="Jump"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button><button class="gb" id="bSlide" aria-label="Slide"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
+  </div>
+</div>
+<button id="bBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M16 4v16L5 12z"/></svg>Back</button>
+<div id="toast" role="status"></div>
+<div id="menu" hidden>
+  <div class="card">
+    <h1 id="mTitle">Neon <span>Run</span></h1>
+    <p id="mSub">Sprint through a night city. Dodge the barricades, grab coins, build your boost and see how far you can go.</p>
+    <div id="mStats" class="stats" hidden></div>
+    <div class="col">
+      <button class="btn main" id="mStart">Start</button>
+      <button class="btn main" id="mResume" hidden>Resume</button>
+      <button class="btn alt" id="mRestart" hidden>Restart</button>
+      <button class="btn alt" id="mMenu" hidden>Main menu</button>
+    </div>
+    <div class="keys" id="mKeys" aria-label="Controls">
+      <div><span>Change lane</span><b>A D / ← →</b></div>
+      <div><span>Jump</span><b>W / ↑ / Space</b></div>
+      <div><span>Slide</span><b>S / ↓</b></div>
+      <div><span>Boost (hold)</span><b>Shift / B</b></div>
+      <div><span>Pause</span><b>Esc / P</b></div>
+      <div><span>Best score</span><b id="mBest">0</b></div>
+    </div>
+    <p class="hint" id="mHint">Phone: swipe left or right to change lane, up to jump, down to slide, or use the buttons. Jump red barricades, slide under gates, switch lane for walls and cars. Blue orbs give a shield, and boost makes you unstoppable.</p>
+    <div class="row">
+      <button class="btn alt" id="mQual">Graphics: High</button>
+      <button class="btn alt" id="mSnd">Sound: On</button>
+      <button class="btn alt" id="mBack">← Back</button>
+    </div>
+  </div>
+</div>
+<div id="loading">Booting the city…</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="neonrun.js"></script>
+</body>
+</html>

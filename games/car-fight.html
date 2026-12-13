@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Car Fight</title>
+<meta name="claude:search" content="A 3D night-time drifting game in the browser with a neon purple city, a blue drift car, drift score multiplier, speedometer and a leaderboard. Touch buttons and keyboard controls. Looks like a GRID-style arcade drift racer.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link rel="stylesheet" href="car-fight.css"></head><body>
+<div id="hud">
+<div id="pos">22ND</div><div id="lb"></div>
+<div id="mid"><div id="mult">X1</div><div id="cur">0</div><div><span id="lbl">DRIFT</span></div></div>
+<div id="tot">0</div><div id="hpb"><i id="hpi"></i></div><div id="msg"></div><div id="mus">♪ MUSIC ON</div>
+<div id="spd"><span id="gear">1</span><span id="mph">0</span> <small>MPH</small></div>
+</div>
+<div id="back"><b>◀</b> Back</div>
+<div id="menu"><h1>NEON<br><span>DRIFT</span> 3D</h1><p>DRIFT • FIGHT • SURVIVE</p><div class="mb" id="play">▶ PLAY</div><div class="mb" id="rst">↻ RESTART</div><small>Drift karo, multiplier badhao,<br>laal cars ko FIRE se todo</small></div>
+<div id="help">Arrows/WASD · Space drift · F fire</div>
+<div id="ctl"><div id="steer"><span id="sl">◀</span><span id="sr">▶</span></div>
+<button id="bBr" data-k="brake">BRAKE</button><button id="bHb" data-k="hb">DRIFT</button><button id="bFire" data-k="fire">FIRE</button><button id="bGas" data-k="gas">GAS</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="car-fight.js"></script></body></html>

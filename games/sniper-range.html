@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sniper Range</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="sniper-range.css">
+</head>
+<body>
+    <div id="back"><b>◀️</b> Back</div>
+<canvas id="c"></canvas>
+<div class="hud" id="tl">Target: <b id="tg">0/10</b><br>Time: <b id="tm">01:00</b></div>
+<div class="hud" id="tr">Health: <b>100</b><br>Ammo: <b id="am">5 / 20</b></div>
+<div id="joy"><div id="knob"></div></div>
+<div id="back"><b>◀️</b> Back</div>
+<div class="btn" id="mus">♪</div>
+<div class="btn" id="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></div>
+<div class="btn" id="scope"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M12 1v6M12 17v6M1 12h6M17 12h6"/></svg><span>Scope</span></div>
+<div class="btn" id="reload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg><span>Reload</span></div>
+<div class="btn" id="fire"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1c3 3 4.5 6 4.5 9.5V19h-9v-8.5C7.500 7 9 4 12 1z"/><rect x="7.500" y="20.500" width="9" height="2.500" rx="1"/></svg><span>Fire</span></div>
+<div id="pause" class="hide"><h1>Paused</h1><button class="pri" id="resume">Resume</button><button id="menu">Main menu</button></div>
+<div id="msg"><h1 id="mt">Sniper Range</h1><p id="mp">Drag to aim. Hit 10 targets in 60 seconds. Fire to shoot, scope to zoom in, reload when your magazine is empty.</p><button id="go">Start</button></div>
+<script src="sniper-range.js"></script>
+</body>
+</html>
